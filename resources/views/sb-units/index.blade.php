@@ -187,7 +187,7 @@
                 // Show/hide no results message
                 const tbody = document.querySelector('#sbUnitsTable tbody');
                 let noResultsRow = document.querySelector('#noResultsRow');
-                
+
                 if (visibleCount === 0) {
                     if (!noResultsRow) {
                         noResultsRow = document.createElement('tr');
