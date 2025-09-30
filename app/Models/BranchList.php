@@ -10,7 +10,12 @@ class BranchList extends Model
 
     protected $fillable = [
         'branch_name',
-        'branch_name_sinhala'
+        'branch_name_sinhala',
+        'branch_location_sinhala',
+        'branch_location_english',
+        'branch_code',
+        'branch_email',
+        'branch_telephone'
     ];
 
     public function users()

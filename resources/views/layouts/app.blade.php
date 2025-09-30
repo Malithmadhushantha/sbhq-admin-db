@@ -16,6 +16,9 @@
 
         <!-- Scripts -->
         @vite(['resources/css/app.css', 'resources/js/app.js'])
+
+        <!-- Page-specific styles -->
+        @stack('styles')
     </head>
     <body class="bg-light" x-data="sbhqApp()">
         <div id="app">

@@ -133,6 +133,25 @@
                                       placeholder="අමතර කරුණු මෙහි ලියන්න">{{ old('other_notes') }}</textarea>
                         </div>
                     </div>
+
+                    <!-- Service Dates Row -->
+                    <div class="row g-3 mt-2">
+                        <div class="col-md-4">
+                            <label for="special_bureau_attachment_date" class="form-label">විශේෂ කාර්යාංශය වෙත අනුයුක්ත වූ දිනය</label>
+                            <input type="date" class="form-control" id="special_bureau_attachment_date" name="special_bureau_attachment_date"
+                                   value="{{ old('special_bureau_attachment_date', '2020-01-15') }}">
+                        </div>
+                        <div class="col-md-4">
+                            <label for="special_bureau_hq_attachment_date" class="form-label">විශේෂ කාර්යාංශ මූලස්ථානය වෙත අනුයුක්ත වූ දිනය</label>
+                            <input type="date" class="form-control" id="special_bureau_hq_attachment_date" name="special_bureau_hq_attachment_date"
+                                   value="{{ old('special_bureau_hq_attachment_date', '2021-03-10') }}">
+                        </div>
+                        <div class="col-md-4">
+                            <label for="branch_attachment_date" class="form-label">බ්රාන්ච් එක වෙත අනුයුක්ත වූ දිනය</label>
+                            <input type="date" class="form-control" id="branch_attachment_date" name="branch_attachment_date"
+                                   value="{{ old('branch_attachment_date', '2022-06-20') }}">
+                        </div>
+                    </div>
                 </div>
             </div>
 
@@ -349,6 +368,20 @@
                             </select>
                         </div>
                     </div>
+
+                    <!-- Additional Personal Information Dates -->
+                    <div class="row g-3 mt-2">
+                        <div class="col-md-6">
+                            <label for="current_rank_date" class="form-label">දැනට සිටින නිලයෙහි පිහිට වූ දිනය</label>
+                            <input type="date" class="form-control" id="current_rank_date" name="current_rank_date"
+                                   value="{{ old('current_rank_date', '2019-12-01') }}">
+                        </div>
+                        <div class="col-md-6" id="service_confirmation_date_wrapper" style="display:none;">
+                            <label for="service_confirmation_date" class="form-label">සේවය ස්ථිර වූ දිනය</label>
+                            <input type="date" class="form-control" id="service_confirmation_date" name="service_confirmation_date"
+                                   value="{{ old('service_confirmation_date', '2020-08-26') }}">
+                        </div>
+                    </div>
                 </div>
             </div>
 
@@ -513,6 +546,27 @@
             if (quartersHidden.value) {
                 const btn = document.querySelector('.quarters-item[data-id="' + quartersHidden.value + '"]');
                 if (btn) btn.classList.add('active');
+            }
+
+            // Handle service confirmation date visibility
+            const academicStatusSelect = document.getElementById('academic_status');
+            const serviceConfirmationWrapper = document.getElementById('service_confirmation_date_wrapper');
+
+            function updateServiceConfirmationVisibility() {
+                if (academicStatusSelect && serviceConfirmationWrapper) {
+                    if (academicStatusSelect.value === 'සේවය ස්ථිරයි') {
+                        serviceConfirmationWrapper.style.display = 'block';
+                    } else {
+                        serviceConfirmationWrapper.style.display = 'none';
+                        document.getElementById('service_confirmation_date').value = '';
+                    }
+                }
+            }
+
+            if (academicStatusSelect) {
+                academicStatusSelect.addEventListener('change', updateServiceConfirmationVisibility);
+                // Initial check on page load
+                updateServiceConfirmationVisibility();
             }
         });
     </script>

@@ -21,9 +21,16 @@
                 </li>
 
                 <li class="nav-item">
-                    <a class="nav-link d-flex align-items-center px-3 py-3 disabled" href="#">
+                    <a class="nav-link d-flex align-items-center px-3 py-3 {{ request()->routeIs('branches.*') ? 'active' : '' }}" href="{{ route('branches.index') }}">
                         <i class="fas fa-building me-3" style="width: 20px;"></i>
-                        <span x-show="sidebarOpen">Branches</span>
+                        <span x-show="sidebarOpen">අංශ</span>
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link d-flex align-items-center px-3 py-3 {{ request()->routeIs('sb-units.*') ? 'active' : '' }}" href="{{ route('sb-units.index') }}">
+                        <i class="fas fa-map-marker-alt me-3" style="width: 20px;"></i>
+                        <span x-show="sidebarOpen">SB Units</span>
                     </a>
                 </li>
 

@@ -18,6 +18,12 @@ Route::middleware('auth')->group(function () {
 
     // Officer Management Routes
     Route::resource('officers', \App\Http\Controllers\OfficerController::class);
+
+    // Branch Management Routes
+    Route::resource('branches', \App\Http\Controllers\BranchController::class);
+
+    // SB Units Management Routes
+    Route::resource('sb-units', \App\Http\Controllers\SBUnitController::class);
 });
 
 require __DIR__.'/auth.php';
